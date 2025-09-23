@@ -2,6 +2,7 @@ version: '3.8'
 services:
   postgres:
     image: postgres:latest
+    platform: linux/amd64
     container_name: northwind-postgres
     environment:
       POSTGRES_USER: postgres
