@@ -1,0 +1,18 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "FastAPI (chatbot_gpt5, reload)",
+      "type": "python",
+      "request": "launch",
+      "module": "uvicorn",
+      "args": ["main:app", "--reload", "--port", "8000"],
+      "cwd": "${workspaceFolder}/chatbot_gpt5",
+      "console": "integratedTerminal",
+      "justMyCode": true,
+      "subProcess": true,
+      "envFile": "${workspaceFolder}/chatbot_gpt5/.env",
+      "python": "${workspaceFolder}/chatbot_gpt5/.venv/bin/python"
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 from fastapi import APIRouter, Query
-from rag.indexer import build_index
-from rag.retriever import Retriever
+from app.rag.indexer import build_index
+from app.rag.retriever import Retriever
 
 router = APIRouter(prefix="/admin", tags=["admin"])
 

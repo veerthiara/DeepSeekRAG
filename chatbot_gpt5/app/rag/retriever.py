@@ -4,7 +4,7 @@ import json
 import numpy as np
 import faiss
 from sentence_transformers import SentenceTransformer
-from config import settings
+from app.config import settings
 from pathlib import Path
 
 DOCS_JSON = Path(settings.VECTOR_DIR) / "docs.json"

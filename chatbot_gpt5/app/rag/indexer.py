@@ -6,7 +6,7 @@ import json, os
 import numpy as np
 import faiss
 from sentence_transformers import SentenceTransformer
-from config import settings
+from app.config import settings
 
 DOCS_JSON = Path(settings.VECTOR_DIR) / "docs.json"
 INDEX_FILE = Path(settings.VECTOR_DIR) / "faiss.index"

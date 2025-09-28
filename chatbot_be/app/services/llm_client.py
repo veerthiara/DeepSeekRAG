@@ -10,7 +10,7 @@ class DeepSeekLLMClient:
     """
     Client for communicating with DeepSeek LLM running locally via Ollama.
     """
-    def __init__(self, base_url: str = "http://localhost:11434/api/generate", model: str = "deepseek-coder"):
+    def __init__(self, base_url: str = "http://localhost:11434/api/generate", model: str = "llama3:8b"):
         self.base_url = base_url
         self.model = model
 
