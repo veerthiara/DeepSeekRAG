@@ -7,6 +7,7 @@ from app.agent.intent import classify_intent
 from app.tools.schema_tool import list_tables
 from app.rag.retriever import Retriever
 from app.config import settings
+from app.agent.schema_meta import plan_schema_meta, exec_schema_meta
 
 class Step2Policy:
     """
@@ -29,14 +30,18 @@ class Step2Policy:
         intent, reason = classify_intent(self.ollama, message)
 
         if intent == "SCHEMA_META":
-            # Use ground-truth tool instead of guessing from RAG
-            tables = list_tables()
+            # NEW: Ask the planner which schema action to take,
+            #      then execute the corresponding tool.
+            action, args = plan_schema_meta(self.ollama, message)
+            answer = exec_schema_meta(action, args)
             return {
                 "type": "schema_meta",
-                "answer": f"There are {len(tables)} tables: {', '.join(tables)}",
+                "answer": answer,
                 "intent_reason": reason,
                 "retrieved_context": hits,
                 "sql_draft": None,
+                "planned_action": action,
+                "planned_args": args,
             }
 
         if intent == "CLARIFY":

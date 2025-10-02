@@ -2,3 +2,4 @@
 *.pyc
 __pycache__/
 chatbot_gpt5/.env
+chatbot_gpt5/var/
