@@ -16,7 +16,8 @@ dependencies = [
     "sentence-transformers (>=5.1.1,<6.0.0)",
     "faiss-cpu (>=1.12.0,<2.0.0)",
     "numpy (>=2.3.3,<3.0.0)",
-    "httpx (>=0.28.1,<0.29.0)"
+    "httpx (>=0.28.1,<0.29.0)",
+    "sqlglot (>=27.20.0,<28.0.0)"
 ]
 
 

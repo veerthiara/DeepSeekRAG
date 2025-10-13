@@ -27,5 +27,19 @@ class Settings(BaseSettings):
     TEMPERATURE_SQL: float = 0.1
     TEMPERATURE_CLASSIFY: float = 0.0
 
+    # --- Step 3: SQL Execution Guardrails ---
+    READONLY_ROLE: str | None = None   # optional: use a read-only DB user in DATABASE_URL instead
+    STATEMENT_TIMEOUT_MS: int = 10000  # 10s
+    MAX_ROWS: int = 1000               # hard cap returned rows
+    ALLOW_TABLES: set[str] = {
+        # keep tight; expand as needed
+        "orders", "order_details", "customers", "employees",
+        "products", "categories", "shippers", "suppliers",
+        "customer_customer_demo", "us_states",
+        "customer_demographics", "region", "territories", "employee_territories",
+    }
+    MAX_REPAIR_ATTEMPTS: int = 10
+
+
 settings = Settings()
 Path(settings.VECTOR_DIR).mkdir(parents=True, exist_ok=True)

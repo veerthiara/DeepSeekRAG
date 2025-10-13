@@ -9,14 +9,17 @@ Return ONLY a compact JSON object:
 {"intent": "<SCHEMA_META|TEXT_TO_SQL|CLARIFY>", "reason": "<short>"}"""
 
 SQL_SYSTEM = """\
-You are a careful assistant that writes SAFE SQL for the Northwind-like car-sales database.
-Rules:
-- Use only tables that exist in the provided schema context.
+You write SAFE SQL for this database.
+
+GUIDANCE:
+- Use only identifiers that appear in the SCHEMA CONTEXT and the ALLOWED TABLES & COLUMNS list below.
+- Prefer lowercase snake_case identifiers exactly as listed.
 - SELECT-only; never modify data.
-- If unclear, ask ONE clarifying question and stop.
-- Prefer ORDER BY <date_column> DESC LIMIT 1 for "last item" asks.
+- If a requested concept doesn’t exist, prefer a close alternative from ALLOWED columns; otherwise keep the query minimal.
+- Prefer ORDER BY date columns like order_date DESC LIMIT 1 for "most recent" asks.
 - For non-aggregate queries, add LIMIT 100.
-Return ONLY a single SQL statement, no prose.
+
+Return ONLY one SQL statement (no prose, no code fences).
 """
 
 CLARIFY_SYSTEM = """\
@@ -50,6 +53,32 @@ Rules:
 
 Return ONLY JSON. No prose.
 """
+
+TABLE_PLAN_SYSTEM = """\
+You are a strict planner that outputs JSON describing a SQL query using ONLY the provided table/column IDs.
+
+CONTRACT:
+- Table IDs are assigned per request; never assume a fixed mapping.
+- The next assistant message contains TABLES, COLUMNS, and FK_HINTS.
+- If TABLES is non-empty, you MUST return {"action":"plan", ...} using only those IDs.
+- Return {"action":"clarify"} ONLY if TABLES is empty or the requested concept is clearly not present in any COLUMNS.
+
+RULES:
+- Choose tables only from TABLES (by id).
+- Choose columns only from the COLUMNS for those table ids.
+- Prefer joins consistent with FK_HINTS.
+- For "most recent", order by a date-like column DESC and LIMIT 1.
+- Output ONLY JSON in this shape (no prose):
+{
+  "action":"plan"|"clarify",
+  "tables":[{"id":<int>,"alias":"t1"}],
+  "select":[{"table_id":<int>,"column":"<name>","alias":"x"}],
+  "joins":[{"left_alias":"t1","right_alias":"t2","on_left":"col","on_right":"col"}],
+  "order_by":[{"alias":"t1","column":"<name>","direction":"DESC"}],
+  "limit": 1
+}
+"""
+
 
 def pack_context(chunks: list[dict]) -> str:
     """

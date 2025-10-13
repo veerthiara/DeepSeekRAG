@@ -1,6 +1,6 @@
 # app/api/schemas/chat.py
 from pydantic import BaseModel
-from typing import Optional, Any, List
+from typing import Optional, Any, List, Dict
 
 class ChatTurnIn(BaseModel):
     """
@@ -30,8 +30,9 @@ class ChatTurnOut(BaseModel):
     intent_reason: why the classifier picked that intent (for observability)
     """
     session_id: str
-    kind: str
+    kind: str                 # "schema_meta" | "clarify" | "sql_draft"
     answer: str
     sql_draft: Optional[str] = None
     hits: List[Hit]
     intent_reason: str
+    debug: Optional[Dict[str, Any]] = None

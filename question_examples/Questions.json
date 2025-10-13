@@ -1,0 +1,10 @@
+[
+  {
+    "session_id": "123",
+    "message": "What is the most recent order id and its price and how much was the weight of order and order by recent order date?"
+  },
+  {
+  "session_id": "123",
+  "message": "What are the distinct countries the orders have been shipped to ? Give me only distinct country names"
+  }
+]
